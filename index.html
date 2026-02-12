@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine 💜</title>
+
+<style>
+/* ===============================
+   GENERAL STYLING
+=================================*/
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #e6e6fa, #f8f8ff);
+    color: #4b0082;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.85);
+    max-width: 600px;
+    width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.8s ease;
+}
+
+h1 {
+    color: #9370db;
+}
+
+img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+/* ===============================
+   BUTTONS
+=================================*/
+button {
+    padding: 15px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.yes-btn {
+    background-color: #dda0dd;
+    color: white;
+}
+
+.no-btn {
+    background-color: #f0e68c;
+    color: #4b0082;
+}
+
+.intro-btn {
+    background-color: #dda0dd;
+    color: white;
+}
+
+.reveal-btn {
+    background-color: #e6e6fa;
+    color: #4b0082;
+}
+
+/* ===============================
+   PAGE CONTROL
+=================================*/
+.page {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+}
+
+/* ===============================
+   DATE PLAN REVEAL
+=================================*/
+#datePlan {
+    background: #dda0dd33;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+#datePlan.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===============================
+   ANIMATIONS
+=================================*/
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@media(max-width: 480px){
+    img {
+        width: 150px;
+        height: 150px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- INTRO PAGE -->
+    <div id="intro" class="page active">
+        <h1>Welcome, My Lovie! 💜</h1>
+        <p>Please click the button below Lovie!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3Rya3Y4Mmh0NW1ubHB3YmhwMXJlbHRwZXB6aDltbHllZGVxankwaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PF6e8Xq8dVnVX1BGLS/giphy.gif" alt="Sparkling Heart">
+        <br>
+        <button class="intro-btn" onclick="startSite()">Pindutin mo me 😁😁😁</button>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="page">
+        <h1>Will You Be My Valentine's po?</h1>
+        <p>Hi Lovie, Please say YES 👉🥺👈</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExajBxeG01aHZlMGl3azF5eTRjeGRiNWxudG5xeHYydGJ5dDk1OWlqYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/YZOsKxJfmvzG0/giphy.gif" alt="Beating Heart">
+        <div>
+            <button class="yes-btn" onclick="sayYes()">Yessss! 💜</button>
+            <button class="no-btn" onclick="sayNo()">No 💔😢</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+        <h1>Ihhh, Why No?</h1>
+        <p>Pleaseeee click mo yung yess 🥺</p>
+        <img src="https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif" alt="Puppy Eyes">
+        <div>
+            <button class="yes-btn" onclick="sayYes()">Yessss! 💜</button>
+            <button class="no-btn" onclick="sayNo()">No 💔😢</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="page">
+        <h1>Abaaa, Nag Nooo again</h1>
+        <p>Pag nag yes ikaw may shein ka sakin ahihihihihi 😁😁😁</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnFmaDdoMWdtbDQxNDBxejhhYTBjZWQwMGNhanF2cjJuNWxuNDhpaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3Hg8jQMtV5poVjUY5f/giphy.gif" alt="Flowers">
+        <div>
+            <button class="yes-btn" onclick="sayYes()">Yessss! 💜</button>
+            <button class="no-btn" onclick="sayNo()">No 💔😢</button>
+        </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="page">
+        <h1>Abaaaaa, so makulit No again ihh 🙄🙄🙄</h1>
+        <p>YES YES YES pleaseeeee🥺</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2liZjBkdm9pY3k2MDA0enFsZ2FiZmt2aTc1YXQ2ajRnaGxhYzgxdSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/43wR1f8QU9KApWKjYt/giphy.gif" alt="Pleading Emoji">
+        <div>
+            <button class="yes-btn" onclick="sayYes()">Yesssss! 💜</button>
+            <button class="no-btn" onclick="sayNo()">No 💔😢</button>
+        </div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div id="page5" class="page">
+        <h1>BLEEEEE 😝😝😝</h1>
+        <p>Yes na nganiiii ahihihiiihii😘</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXRzcXB6MWlwcThqd3R2cDJiNGNyN2VpdnVndnE0YTRvMTE3anpkYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/okfvUCpgArv3y/giphy.gif" alt="Romantic Scene">
+        <div>
+            <button class="yes-btn" onclick="sayYes()">Yesssssss! 💜💜💜</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS PAGE -->
+    <div id="success" class="page">
+        <h1>Yeyyy nag yes ang aking lovie! 🎉</h1>
+        <p>I'm so happy my lovie!!! Advance Happy Valentine's Day, my lovie! 💜💜💜</p>
+        <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif" alt="Happy Couple">
+        <br>
+        <button class="reveal-btn" onclick="revealPlan()">Reveal Our Plan on Feb 14! 🌹</button>
+
+        <div id="datePlan">
+            <h2>Our Valentine's Date Plan 💜</h2>
+            <p><strong>Where We Go:</strong><br>
+            Let's go to tagaytayyyyyy yeheyyyyy</p>
+
+            <p><strong>What We Do:</strong><br>
+            Kakain, mamamasyal, picture picture ahihhihihih 😊</p>
+
+            <p><strong>PS.</strong><br>
+            Pede pa po mabago yan kung may place na want ka mapuntahan lovie just tell me po, I love youuuu!!! 💜💜💜</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let noCount = localStorage.getItem("noCount") ? parseInt(localStorage.getItem("noCount")) : 0;
+
+function showPage(pageId){
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+    document.getElementById(pageId).classList.add("active");
+}
+
+function startSite(){
+    if(noCount > 0){
+        goToNoPage();
+    } else {
+        showPage("page1");
+    }
+}
+
+function sayNo(){
+    noCount++;
+    localStorage.setItem("noCount", noCount);
+    goToNoPage();
+}
+
+function goToNoPage(){
+    if(noCount == 1) showPage("page2");
+    else if(noCount == 2) showPage("page3");
+    else if(noCount == 3) showPage("page4");
+    else showPage("page5");
+}
+
+function sayYes(){
+    localStorage.removeItem("noCount");
+    noCount = 0;
+    showPage("success");
+}
+
+function revealPlan(){
+    document.getElementById("datePlan").classList.add("visible");
+}
+</script>
+
+</body>
+</html>
